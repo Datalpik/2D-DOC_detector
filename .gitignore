@@ -1,0 +1,23 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Data and models (never commit)
+dataset/images/
+dataset/labels/
+dataset/**/*.cache
+weights/*.pt
+runs/
+outputs/
+eval_results/
+smoke_data/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,72 @@
+# Fine-tuning configuration. Every value can be overridden from the CLI, e.g.
+#   python -m src.training.train --config configs/training.yaml --epochs 50 --batch-size 4
+#
+# The pretrained checkpoint is NEVER downloaded automatically: download it
+# yourself and place it at `model.weights`.
+
+model:
+  weights: weights/yolo26n.pt   # local path to the pretrained detection checkpoint
+  image_size: 1024              # training/validation resolution (long side)
+
+training:
+  epochs: 100
+  batch_size: 8
+  patience: 20                  # early stopping (epochs without val improvement)
+  device: auto                  # auto | cpu | 0 | 0,1
+  workers: 4
+  seed: 42
+  deterministic: true
+  optimizer: AdamW              # an explicit optimizer is required for lr0 to take effect
+  lr0: 0.001                    # initial learning rate
+  lrf: 0.01                     # final LR = lr0 * lrf
+  weight_decay: 0.0005
+  cos_lr: false
+  amp: true                     # mixed precision on GPU (ignored on CPU)
+  close_mosaic: 10              # disable mosaic for the last N epochs
+  save_period: -1               # also save a checkpoint every N epochs (-1 = off)
+  resume: null                  # path to a last.pt to resume, or null
+
+dataset:
+  config: configs/dataset.yaml
+
+output:
+  project: runs/2d_doc
+  name: fine_tuning
+  exist_ok: false               # false: Ultralytics creates fine_tuning2, fine_tuning3, ...
+
+# ---------------------------------------------------------------------------
+# Augmentation tuned for scanned administrative documents.
+# Set `enabled: false` to disable EVERYTHING below (controlled experiments).
+# Geometric values are passed to Ultralytics, which transforms the boxes
+# together with the image. Photometric degradations never move pixels, so the
+# boxes stay valid by construction.
+# ---------------------------------------------------------------------------
+augmentation:
+  enabled: true
+  geometric:
+    degrees: 5.0          # random rotation +-5 deg (scan skew)
+    translate: 0.1        # +-10 % translation
+    scale: 0.3            # scale in [0.7, 1.3]
+    shear: 0.0
+    perspective: 0.0      # keep 0: perspective would distort the Data Matrix
+    fliplr: 0.0           # mirrored documents do not occur
+    flipud: 0.0
+    mosaic: 0.3           # low probability: mosaic shrinks small targets
+    mixup: 0.0
+    erasing: 0.0          # random erasing may hide the code entirely
+    hsv_h: 0.0
+    hsv_s: 0.1
+    hsv_v: 0.25           # brightness variation
+  photometric:            # custom degradations applied on the training batches
+    enabled: true
+    probability: 0.5      # per-image probability of applying the pipeline
+    contrast_range: [0.8, 1.2]
+    brightness_range: [-20, 20]       # additive, in 0-255 units
+    blur_prob: 0.2
+    blur_kernels: [3]                 # odd kernel sizes only, kept small
+    jpeg_prob: 0.3
+    jpeg_quality_range: [40, 90]
+    noise_prob: 0.3
+    noise_sigma_range: [2.0, 8.0]
+    downscale_prob: 0.2               # simulates lower scan resolution
+    downscale_factor_range: [0.6, 0.9]

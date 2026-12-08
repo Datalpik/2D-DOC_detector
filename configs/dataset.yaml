@@ -1,0 +1,11 @@
+# Ultralytics-compatible dataset description.
+# `path` is resolved relative to THIS file (not the current working directory).
+# Splits are relative to `path`. Labels are found by replacing the `images`
+# path component with `labels` (Ultralytics convention).
+path: ../dataset
+train: images/train
+val: images/val
+test: images/test   # held-out; never used for training or model selection
+
+names:
+  0: 2d_doc

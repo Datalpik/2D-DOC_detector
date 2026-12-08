@@ -1,0 +1,15 @@
+# Python >= 3.11
+# YOLO26 checkpoints require a recent Ultralytics release. If loading your
+# checkpoint fails with an "incompatible" error, upgrade ultralytics.
+ultralytics>=8.4.0
+torch>=2.2
+torchvision>=0.17
+opencv-python>=4.8
+pymupdf>=1.24
+numpy>=1.26
+Pillow>=10.0
+matplotlib>=3.8
+PyYAML>=6.0
+
+# Development / tests
+pytest>=8.0

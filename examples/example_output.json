@@ -1,0 +1,54 @@
+{
+  "_comment": "ILLUSTRATIVE EXAMPLE of the output format only. These numbers were written by hand to document the schema; they do not come from a trained model.",
+  "schema_version": "1.0",
+  "input_filename": "invoice_2024_03.pdf",
+  "input_path": "scans/invoice_2024_03.pdf",
+  "page_count": 2,
+  "total_detections": 1,
+  "coordinate_convention": "top-left origin; bbox=[x_min, y_min, x_max, y_max] in original page-image pixels",
+  "model": {
+    "checkpoint": "runs/2d_doc/fine_tuning/weights/best.pt",
+    "checkpoint_name": "best.pt",
+    "sha256_16": "0123456789abcdef",
+    "size_bytes": 5400000,
+    "modified": "2026-01-01T12:00:00+00:00"
+  },
+  "settings": {
+    "dpi": 300,
+    "use_embedded_images": false,
+    "imgsz": 1024,
+    "conf": 0.25,
+    "iou": 0.7,
+    "device": "0",
+    "tiling": {"enabled": true, "tile_size": 1024, "overlap": 0.25, "include_full_page": true, "merge_iou": 0.5, "drop_border_boxes": true, "batch_size": 8},
+    "preprocessing": {"clahe": false, "denoise": false, "deskew": false}
+  },
+  "created_utc": "2026-01-01T12:00:00+00:00",
+  "pages": [
+    {
+      "page_number": 1,
+      "image_width": 2480,
+      "image_height": 3508,
+      "page_source": "pdf_render",
+      "dpi": 300,
+      "preprocessing": [],
+      "n_tiles": 13,
+      "inference_time_s": 0.412,
+      "detections": [
+        {"bbox": [1912.4, 2870.1, 2301.8, 3259.6], "confidence": 0.9132, "class_id": 0, "class_name": "2d_doc"}
+      ]
+    },
+    {
+      "page_number": 2,
+      "image_width": 2480,
+      "image_height": 3508,
+      "page_source": "pdf_render",
+      "dpi": 300,
+      "preprocessing": [],
+      "n_tiles": 13,
+      "inference_time_s": 0.398,
+      "detections": []
+    }
+  ],
+  "note": "Detection only: codes are neither decoded nor cryptographically verified."
+}
